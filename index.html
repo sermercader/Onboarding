@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal — Oficina de Mercadeo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     PANTALLA: LOGIN
+════════════════════════════════════════ -->
+<div class="screen active" id="screen-login">
+  <div class="login-bg"></div>
+  <div class="login-box">
+
+    <div class="login-logo">
+      <div class="login-logo-mark">O</div>
+      <div class="login-logo-name">Oficina de Mercadeo</div>
+    </div>
+
+    <!-- Formulario -->
+    <div class="login-card" id="login-form-wrap">
+      <div class="login-title">Bienvenido a tu portal</div>
+      <div class="login-sub">Ingresa tu correo y te mandamos un link de acceso. Sin contraseñas.</div>
+      <label class="field-label" for="email-input">Correo electrónico</label>
+      <input class="field-input" id="email-input" type="email" placeholder="tu@empresa.com" autocomplete="email">
+      <button class="btn-primary" id="btn-send">Continuar →</button>
+      <div class="login-note">Solo clientes activos pueden acceder.<br>¿Dudas? Escríbenos a hola@calificanos.com</div>
+    </div>
+
+    <!-- Confirmación enviado -->
+    <div class="login-card" id="login-sent-wrap" style="display:none">
+      <div class="sent-icon">✉</div>
+      <div class="sent-title">Revisa tu correo</div>
+      <div class="sent-sub">Mandamos un link de acceso a<br><span class="sent-email" id="sent-email-text"></span><br>El link expira en 24 horas.</div>
+      <button class="btn-ghost" id="btn-back">← Usar otro correo</button>
+      <div class="login-note" style="margin-top:12px">Para esta demo, da click en "Entrar al portal" ↓</div>
+      <button class="btn-primary" id="btn-enter-demo">Entrar al portal (demo)</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PANTALLA: DASHBOARD
+════════════════════════════════════════ -->
+<div class="screen" id="screen-dashboard">
+
+  <div class="shell-top">
+    <div class="shell-logo">
+      <div class="shell-logo-mark">O</div>
+      <span class="shell-logo-name">Portal</span>
+    </div>
+    <div class="shell-spacer"></div>
+    <div class="shell-client">
+      <div class="shell-avatar" id="dash-avatar">DA</div>
+      <span id="dash-clientname">Dental Azul</span>
+    </div>
+    <button class="shell-logout" id="btn-logout-dash">Salir</button>
+  </div>
+
+  <div class="shell-nav">
+    <div class="nav-item active">Resumen</div>
+    <div class="nav-item" id="nav-gbp-from-dash">GBP</div>
+    <div class="nav-item nav-disabled">Google Ads</div>
+    <div class="nav-item nav-disabled">Reportes</div>
+  </div>
+
+  <div class="shell-body">
+
+    <div class="dash-greeting">
+      <div class="dash-greeting-sub">Hola, bienvenido de nuevo</div>
+      <div class="dash-greeting-title" id="dash-nombre">Depósito Dental Azul</div>
+    </div>
+
+    <div class="section-title">Servicios activos</div>
+    <div class="services-grid">
+      <div class="service-card service-active" id="card-gbp">
+        <div class="service-icon service-icon-green">📍</div>
+        <div class="service-name">Google Business Profile</div>
+        <div class="service-status">
+          <span class="status-dot status-dot-green"></span>
+          <span class="status-label-green">Activo</span>
+          <span class="status-pct" id="gbp-pct-label">· 54% completado</span>
+        </div>
+        <div class="service-prog"><div class="service-prog-fill prog-green" id="gbp-prog" style="width:54%"></div></div>
+      </div>
+      <div class="service-card service-coming">
+        <div class="coming-tag">Próximamente</div>
+        <div class="service-icon service-icon-blue">📊</div>
+        <div class="service-name">Google Ads</div>
+        <div class="service-status">
+          <span class="status-dot status-dot-muted"></span>
+          <span>No iniciado</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">Actividad reciente</div>
+    <div class="activity-list" id="activity-list">
+      <div class="activity-item">
+        <div class="activity-dot activity-dot-green"></div>
+        <span class="activity-text">Optimización del perfil GBP completada</span>
+        <span class="activity-date">Hace 2 días</span>
+      </div>
+      <div class="activity-item">
+        <div class="activity-dot activity-dot-green"></div>
+        <span class="activity-text">Keyword research local entregado</span>
+        <span class="activity-date">Hace 4 días</span>
+      </div>
+      <div class="activity-item">
+        <div class="activity-dot activity-dot-green"></div>
+        <span class="activity-text">Heatmap de posicionamiento generado</span>
+        <span class="activity-date">Hace 5 días</span>
+      </div>
+      <div class="activity-item">
+        <div class="activity-dot activity-dot-amber"></div>
+        <span class="activity-text">Análisis de competencia en curso</span>
+        <span class="activity-date">Hoy</span>
+      </div>
+    </div>
+
+    <div class="cta-strip" id="btn-agenda-dash">
+      <div class="cta-strip-icon">📅</div>
+      <div class="cta-strip-text">
+        <div class="cta-strip-title">Agendar llamada de seguimiento</div>
+        <div class="cta-strip-sub">30 min · Revisamos avances y resolvemos dudas</div>
+      </div>
+      <span class="cta-strip-arrow">›</span>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PANTALLA: GBP
+════════════════════════════════════════ -->
+<div class="screen" id="screen-gbp">
+
+  <div class="shell-top">
+    <div class="shell-logo">
+      <div class="shell-logo-mark">O</div>
+      <span class="shell-logo-name">Portal</span>
+    </div>
+    <div class="shell-spacer"></div>
+    <div class="shell-client">
+      <div class="shell-avatar">DA</div>
+      <span>Dental Azul</span>
+    </div>
+    <button class="shell-logout" id="btn-logout-gbp">Salir</button>
+  </div>
+
+  <div class="shell-nav">
+    <div class="nav-item" id="nav-dash-from-gbp">Resumen</div>
+    <div class="nav-item active">GBP</div>
+    <div class="nav-item nav-disabled">Google Ads</div>
+    <div class="nav-item nav-disabled">Reportes</div>
+  </div>
+
+  <div class="shell-body">
+
+    <div class="gbp-header">
+      <div class="gbp-title-area">
+        <button class="gbp-back" id="btn-gbp-back">← Resumen</button>
+        <div class="gbp-title">Google Business Profile</div>
+        <div class="gbp-sub" id="gbp-sub">Depósito Dental Azul · Inicio 12 mayo 2025</div>
+      </div>
+    </div>
+
+    <div class="gbp-stats">
+      <div class="gbp-stat">
+        <div class="gbp-stat-label">Avance</div>
+        <div class="gbp-stat-val" id="stat-pct">54%</div>
+        <div class="gbp-stat-bar"><div class="gbp-stat-fill" id="stat-pct-bar" style="width:54%"></div></div>
+      </div>
+      <div class="gbp-stat">
+        <div class="gbp-stat-label">Listos</div>
+        <div class="gbp-stat-val" id="stat-done">7</div>
+      </div>
+      <div class="gbp-stat">
+        <div class="gbp-stat-label">Pendientes</div>
+        <div class="gbp-stat-val" id="stat-pend">6</div>
+      </div>
+    </div>
+
+    <!-- Fases del checklist -->
+    <div id="phases-container"></div>
+
+    <div class="gbp-contact">
+      <div class="contact-avatar">S</div>
+      <div class="contact-info">
+        <div class="contact-name">Tu consultor</div>
+        <div class="contact-role">Oficina de Mercadeo · calificanos.com</div>
+      </div>
+      <div class="contact-btns">
+        <button class="contact-btn" id="btn-whatsapp">WhatsApp</button>
+        <button class="contact-btn contact-btn-primary" id="btn-llamada">Llamada</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
